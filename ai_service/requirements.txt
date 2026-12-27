@@ -12,4 +12,6 @@ typing-inspection==0.4.2
 typing_extensions==4.15.0
 dj-database-url
 psycopg[binary]
+langchain-core==1.6.3
+langchain-gigachat==0.5.1
 
