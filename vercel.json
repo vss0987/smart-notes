@@ -20,6 +20,7 @@
   },
   "rewrites": [
     { "source": "/static/(.*)", "destination": "/static/$1" },
+    { "source": "/debug-ai/(.*)", "destination": { "service": "ai" } },
     { "source": "/(.*)", "destination": { "service": "backend" } }
   ]
 }

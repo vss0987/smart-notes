@@ -22,3 +22,5 @@ help command
 SECRET_KEY
 help command
 
+.vercel
+.env*
