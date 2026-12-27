@@ -1,11 +1,4 @@
 services:
-  frontend:
-    image: sergeyv1987/smart-notes-frontend:latest
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
-
   backend:
     image: sergeyv1987/smart-notes-backend:latest
     ports:

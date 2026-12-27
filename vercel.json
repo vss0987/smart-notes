@@ -1,0 +1,23 @@
+{
+  "services": {
+    "backend": {
+      "root": ".",
+      "entrypoint": "config.wsgi:application",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "ai",
+          "format": "url",
+          "env": "AI_SERVICE_URL"
+        }
+      ]
+    },
+    "ai": {
+      "root": "ai_service/",
+      "entrypoint": "main:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": { "service": "backend" } }
+  ]
+}
