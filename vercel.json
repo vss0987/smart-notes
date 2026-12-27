@@ -1,9 +1,9 @@
 {
-  "buildCommand": "cd backend && python manage.py collectstatic --noinput",
   "services": {
     "backend": {
       "root": "backend/",
       "entrypoint": "config.wsgi:application",
+      "buildCommand": "python manage.py collectstatic --noinput",
       "bindings": [
         {
           "type": "service",
@@ -18,8 +18,8 @@
       "entrypoint": "app.main:app"
     }
   },
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": { "service": "backend" } }
+  "rewrites": [
+    { "source": "/static/(.*)", "destination": "/static/$1" },
+    { "source": "/(.*)", "destination": { "service": "backend" } }
   ]
 }
