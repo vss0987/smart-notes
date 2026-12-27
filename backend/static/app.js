@@ -84,13 +84,7 @@ function showView(name) {
         if (btn) btn.classList.toggle("is-active", key === name);
     });
 
-    if (name === "workspace") {
-        textEl.value = "";
-        updateCharCount();
-        setPlainResult("Здесь появится результат", true);
-        resultPanel.classList.remove("is-error");
-        setStatus("ожидание");
-    }
+    if (name === "workspace") setStatus("ожидание");
     if (name === "notes") loadNotes();
     if (name === "history") loadHistory();
 }
