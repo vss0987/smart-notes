@@ -14,7 +14,7 @@
     },
     "ai": {
       "root": "ai_service/",
-      "entrypoint": "main:app"
+      "entrypoint": "app.main:app"
     }
   },
   "rewrites": [
