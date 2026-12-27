@@ -12,3 +12,4 @@ dj-database-url
 psycopg[binary]
 social-auth-app-django>=5.4.0
 social-auth-core>=4.5.0
+whitenoise
