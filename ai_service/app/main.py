@@ -31,13 +31,6 @@ async def summarize(
             summary="Сервис временно недоступен. Попробуйте позже."
         )
 
-@app.post("/debug-ai/summarize", response_model=SummaryResponse)
-async def summarize_debug(
-    request: SummaryRequest,
-    _: None = Depends(verify_internal_token),
-):
-    return await summarize(request, _)
-
 @app.get("/health")
 async def health():
     """Эндпоинт проверки работоспособности сервиса."""

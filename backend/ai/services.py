@@ -4,10 +4,13 @@
 """
 import os
 import httpx
+import logging
 
 INTERNAL_API_TOKEN = os.getenv("INTERNAL_API_TOKEN")
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://localhost:8001")
 
+logger = logging.getLogger(__name__)
+logger.error(f"AI_SERVICE_URL = {AI_SERVICE_URL}")
 
 class AIServiceUnavailable(Exception):
     """AI-сервис недоступен или ответил ошибкой."""
