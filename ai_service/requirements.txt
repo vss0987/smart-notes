@@ -10,3 +10,6 @@ h11==0.16.0
 annotated-types==0.7.0
 typing-inspection==0.4.2
 typing_extensions==4.15.0
+dj-database-url
+psycopg[binary]
+

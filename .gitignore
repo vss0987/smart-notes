@@ -17,6 +17,7 @@ db.sqlite3
 .vscode/
 *.db
 Probe.py
+help command
 
 SECRET_KEY
 help command
