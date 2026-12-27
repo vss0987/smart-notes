@@ -18,8 +18,8 @@
       "entrypoint": "app.main:app"
     }
   },
-  "rewrites": [
-    { "source": "/static/(.*)", "destination": "/static/$1" },
-    { "source": "/(.*)", "destination": { "service": "backend" } }
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": { "service": "backend" } }
   ]
 }
