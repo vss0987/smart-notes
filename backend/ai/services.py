@@ -36,14 +36,11 @@ def summarize_text(text: str) -> str:
 
     try:
         response = httpx.post(
-            f"{AI_SERVICE_URL}/summarize",
+            f"{AI_SERVICE_URL.rstrip('/')}/summarize",
             json={"text": text},
             headers={
                 "X-Internal-Token": INTERNAL_API_TOKEN
             },
-            # Внутри ai_service таймаут к YandexGPT — 60 секунд, поэтому
-            # здесь таймаут должен быть не меньше, иначе Django обрывает
-            # запрос раньше, чем ai_service вообще получит ответ.
             timeout=65,
         )
         response.raise_for_status()
