@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR.parent / ".env")
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-for-development-only')
-DEBUG = False
+DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = ['smart-notes-ashen.vercel.app', '.vercel.app', 'localhost', '127.0.0.1']
 
@@ -83,7 +83,7 @@ DATABASES = {
 }
 
 # DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
-
+DATABASES["default"]["CONN_MAX_AGE"] = 0
 
 
 AUTH_USER_MODEL = 'users.User'
@@ -155,5 +155,23 @@ STORAGES = {
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+            'propagate': True,
+        },
     },
 }
