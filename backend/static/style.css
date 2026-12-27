@@ -69,6 +69,15 @@ h1 {
     margin-bottom: 10px;
 }
 
+.clickable-title {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.clickable-title:hover {
+    opacity: 0.7;
+}
+
 .subtitle {
     font-family: var(--font-body);
     color: var(--ink-soft);
@@ -113,9 +122,16 @@ main {
     font-variant-numeric: tabular-nums;
 }
 
-/* Форма входа/регистрации */
+.char-count.is-over-limit {
+    color: var(--error);
+    font-weight: 600;
+}
+
+/* Форма входа/регистрации/фильтров */
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+input[type="text"],
+input[type="date"] {
     width: 100%;
     padding: 14px;
     border: 1px solid var(--line);
@@ -189,7 +205,7 @@ button:disabled {
 }
 
 .field-error {
-    margin-top: 14px;
+    margin-top: 10px;
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--error);
@@ -233,8 +249,12 @@ button:disabled {
     background: var(--surface);
     resize: none;
     overflow-y: auto;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
     transition: border-color 0.15s ease;
+}
+
+#lengthError:not([hidden]) {
+    margin-bottom: 10px;
 }
 
 .workspace-output {
@@ -295,6 +315,61 @@ footer {
     color: var(--ink);
 }
 
+.note-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 15px;
+    line-height: 1.55;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--surface);
+    resize: vertical;
+    transition: border-color 0.15s ease;
+}
+
+.note-summarize-btn {
+    margin-top: 10px;
+    width: auto;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.note-summarize-btn:hover {
+    opacity: 1;
+    background: var(--ink);
+    color: var(--surface);
+}
+
+/* Фильтры истории */
+.history-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.history-filter-field {
+    flex: 1;
+    min-width: 140px;
+}
+
+.history-filter-field .input-label {
+    margin-bottom: 6px;
+}
+
+.history-filters .ghost-btn {
+    height: 47px;
+}
+
 /* История */
 .history-list {
     display: flex;
@@ -317,7 +392,38 @@ footer {
     padding-top: 0;
 }
 
+.history-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
 .history-item-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.history-delete-btn {
+    width: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    font-size: 13px;
+    font-family: var(--font-body);
+    flex-shrink: 0;
+}
+
+.history-delete-btn:hover {
+    opacity: 1;
+    color: var(--error);
+}
+
+.history-item-note {
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--ink-soft);
@@ -411,6 +517,15 @@ footer {
 
     .header-row {
         flex-direction: column;
+    }
+
+    .history-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .history-filters .ghost-btn {
+        width: 100%;
     }
 }
 

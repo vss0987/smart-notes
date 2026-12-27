@@ -53,9 +53,20 @@ class AIRequest(models.Model):
     """
     История запроса пользователя на суммаризацию текста.
     Хранит исходный текст и полученный от AI-сервиса результат.
-    Отдаётся пользователю через HistoryView, отфильтрованную по user.
+
+    note — необязательная связь: если суммаризация запрошена по сохранённой
+    заметке (а не по произвольному тексту), здесь будет ссылка на неё.
+    on_delete=SET_NULL, а не CASCADE — при удалении заметки история о том,
+    что её когда-то суммировали, не должна пропадать вместе с ней.
     """
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ai_requests")
+    note = models.ForeignKey(
+        "notes.Note",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="ai_requests",
+    )
     input_text = models.TextField()
     summary = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)

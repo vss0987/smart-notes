@@ -6,6 +6,8 @@ from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+from apps.notes.models import Note
+
 from .models import AIRequest
 
 User = get_user_model()
@@ -35,10 +37,19 @@ class UserRegisterSerializer(serializers.ModelSerializer):
         )
 
 
+class NoteMiniSerializer(serializers.ModelSerializer):
+    """Минимальное представление заметки — только для отображения в истории."""
+
+    class Meta:
+        model = Note
+        fields = ("id", "title")
+
+
 class AIRequestSerializer(serializers.ModelSerializer):
     """Одна запись истории суммаризаций — только для чтения."""
+    note = NoteMiniSerializer(read_only=True)
 
     class Meta:
         model = AIRequest
-        fields = ("id", "input_text", "summary", "created_at")
+        fields = ("id", "note", "input_text", "summary", "created_at")
         read_only_fields = fields
