@@ -65,22 +65,18 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "postgres",
-        "USER": "postgres.tezafieijowzdpsvbjjw",
-        "PASSWORD": "REMOVED",
-        "HOST": "aws-0-eu-west-1.pooler.supabase.com",
-        "PORT": "5432",
-        "OPTIONS": {
-            "sslmode": "require",
-            "keepalives": 1,
-            "keepalives_idle": 30,
-            "keepalives_interval": 10,
-            "keepalives_count": 3,
-        },
-    }
+    "default": dj_database_url.config(
+        env="DATABASE_URL",
+        conn_max_age=0,
+        ssl_require=True,
+    )
 }
+DATABASES["default"].setdefault("OPTIONS", {}).update({
+    "keepalives": 1,
+    "keepalives_idle": 30,
+    "keepalives_interval": 10,
+    "keepalives_count": 3,
+})
 
 # DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 DATABASES["default"]["CONN_MAX_AGE"] = 0
