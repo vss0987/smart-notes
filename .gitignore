@@ -18,6 +18,7 @@ db.sqlite3
 *.db
 Probe.py
 help command
+.vercel
 
 SECRET_KEY
 help command
