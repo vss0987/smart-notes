@@ -11,12 +11,15 @@ load_dotenv(BASE_DIR.parent / ".env")
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-for-development-only')
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = ['smart-notes-ashen.vercel.app',
-                 'www.aismartnotes.ru',
-                 '.aismartnotes.ru',
-                 '.vercel.app',
-                 'localhost',
-                 '127.0.0.1']
+ALLOWED_HOSTS = [
+    'smart-notes-ashen.vercel.app',
+    'aismartnotes.ru',
+    'www.aismartnotes.ru',
+    '.aismartnotes.ru',
+    '.vercel.app',
+    'localhost',
+    '127.0.0.1',
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -32,7 +35,6 @@ INSTALLED_APPS = [
     'apps.notes.apps.NotesConfig',
     "corsheaders",
     'social_django',
-
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -54,7 +56,13 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
-CORS_ALLOW_ALL_ORIGINS = True
+# CORS: в проде лучше явный список, а не "*"
+CORS_ALLOW_ALL_ORIGINS = DEBUG
+CORS_ALLOWED_ORIGINS = [
+    'https://aismartnotes.ru',
+    'https://www.aismartnotes.ru',
+    'https://smart-notes-ashen.vercel.app',
+]
 
 TEMPLATES = [
     {
@@ -73,7 +81,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-
 DATABASES = {
     "default": dj_database_url.config(
         env="DATABASE_URL",
@@ -87,49 +94,42 @@ DATABASES["default"].setdefault("OPTIONS", {}).update({
     "keepalives_interval": 10,
     "keepalives_count": 3,
 })
-
-# DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 DATABASES["default"]["CONN_MAX_AGE"] = 0
 
-
 AUTH_USER_MODEL = 'users.User'
-
 
 AUTHENTICATION_BACKENDS = [
     'social_core.backends.github.GithubOAuth2',
     'django.contrib.auth.backends.ModelBackend',
 ]
 
-
+# Админка включается только через переменную окружения, по умолчанию выключена
+INCLUDE_DJANGO_ADMIN = os.getenv("INCLUDE_DJANGO_ADMIN", "False") == "True"
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-
 LANGUAGE_CODE = 'en-us'
-
 TIME_ZONE = 'UTC'
-
 USE_I18N = True
-
 USE_TZ = True
-
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
@@ -149,29 +149,18 @@ SIMPLE_JWT = {
 }
 
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://localhost:8001")
-
 MAX_SUMMARIZE_TEXT_LENGTH = int(os.getenv("MAX_SUMMARIZE_TEXT_LENGTH", 6000))
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-STATIC_ROOT = BASE_DIR / "staticfiles"
-STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-}
-
+# За прокси Vercel: чтобы Django правильно видел https
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'handlers': {
-        'console': {
-            'class': 'logging.StreamHandler',
-        },
+        'console': {'class': 'logging.StreamHandler'},
     },
     'loggers': {
         'django.request': {
