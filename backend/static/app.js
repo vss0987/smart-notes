@@ -262,6 +262,7 @@ async function register() {
 
 function logout() {
     clearTokens();
+    resetStage();
     showLoginForm();
 }
 
@@ -337,15 +338,50 @@ function revealResult(text) {
  * при суммаризации заметки туда подставляется её содержимое, чтобы
  * пользователь видел, что именно суммировалось.
  */
+const stage = document.getElementById("stage");
+const stageLabel = document.getElementById("stageLabel");
+
+function setButtonText(label) {
+    summarizeBtn.querySelector(".btn-text").textContent = label;
+}
+
+function showStageResult(done) {
+    stage.classList.toggle("is-done", done);
+    stageLabel.textContent = done ? "Результат" : "Исходный текст";
+    setButtonText(done ? "Новый текст" : "Пересказать");
+}
+
+function resetStage() {
+    textEl.value = "";
+    updateCharCount();
+    setPlainResult("Здесь появится результат", true);
+    showStageResult(false);
+}
+
+function onStageButton() {
+    if (stage.classList.contains("is-done")) {
+        resetStage();
+        setStatus("ожидание");
+        textEl.focus();
+    } else {
+        summarize();
+    }
+}
+
 async function runSummarize(payload, displayText) {
+    if (stage.classList.contains("is-busy")) return;
+    showStageResult(false);
     textEl.value = displayText;
     updateCharCount();
 
     resultPanel.classList.remove("is-error");
     setPlainResult("Обрабатывается…", true);
     summarizeBtn.disabled = true;
-    setStatus("обработка");
     showView("workspace");
+    setStatus("обработка");
+    stage.classList.add("is-busy");
+    textEl.readOnly = true;
+    setButtonText("Пересказываю…");
 
     try {
         const response = await authFetch(SUMMARIZE_URL, {
@@ -362,12 +398,20 @@ async function runSummarize(payload, displayText) {
 
         revealResult(data.summary || "Пустой ответ от сервера");
         setStatus("готово");
+        showStageResult(true);
+        // свечение горит, пока ответ проявляется
+        await new Promise(resolve => setTimeout(resolve, 1600));
 
     } catch (err) {
         resultPanel.classList.add("is-error");
         setPlainResult(err.message || "Не удалось получить ответ. Попробуйте позже.", false);
         setStatus("ошибка");
+        lengthError.textContent = resultContent.textContent;
+        lengthError.hidden = false;
+        setButtonText("Пересказать");
     } finally {
+        stage.classList.remove("is-busy");
+        textEl.readOnly = false;
         summarizeBtn.disabled = false;
     }
 }
