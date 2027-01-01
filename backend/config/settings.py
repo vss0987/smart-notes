@@ -11,7 +11,12 @@ load_dotenv(BASE_DIR.parent / ".env")
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-for-development-only')
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = ['smart-notes-ashen.vercel.app', '.vercel.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['smart-notes-ashen.vercel.app',
+                 'www.aismartnotes.ru',
+                 '.aismartnotes.ru',
+                 '.vercel.app',
+                 'localhost',
+                 '127.0.0.1']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -28,6 +33,11 @@ INSTALLED_APPS = [
     "corsheaders",
     'social_django',
 
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://aismartnotes.ru',
+    'https://www.aismartnotes.ru',
 ]
 
 MIDDLEWARE = [
