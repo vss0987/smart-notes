@@ -614,7 +614,7 @@ function renderNoteItem(note) {
             <div class="history-item-input is-clamped">${escapeHtml(note.content)}</div>
             <button type="button" class="history-toggle" hidden>Показать полностью</button>
         </div>
-        <button type="button" class="note-summarize-btn">Суммировать</button>
+        <button type="button" class="history-delete-btn">Суммировать</button>
     `;
 
     const inputEl = item.querySelector(".history-item-input");
