@@ -438,6 +438,42 @@ async function summarizeNote(note) {
     await runSummarize({ note_id: note.id }, note.content);
 }
 
+/* --- Окно подтверждения в стиле проекта --- */
+
+/**
+ * Показывает модальное окно. Возвращает Promise: true — подтвердили,
+ * false — отменили (кнопкой или клавишей Esc).
+ * Без cancelText это простое уведомление с одной кнопкой.
+ */
+function showDialog({ title, message = "", confirmText = "Понятно", cancelText = "" }) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "app-dialog";
+    dialog.innerHTML = `
+        <form method="dialog">
+            <h2></h2>
+            <p></p>
+            <div class="app-dialog-actions">
+                <button value="cancel" class="ghost-btn" autofocus></button>
+                <button value="ok" class="app-dialog-ok"></button>
+            </div>
+        </form>`;
+    dialog.querySelector("h2").textContent = title;
+    dialog.querySelector("p").textContent = message;
+    const [cancelBtn, okBtn] = dialog.querySelectorAll("button");
+    okBtn.textContent = confirmText;
+    if (cancelText) cancelBtn.textContent = cancelText;
+    else cancelBtn.remove();
+    document.body.appendChild(dialog);
+
+    return new Promise(resolve => {
+        dialog.addEventListener("close", () => {
+            resolve(dialog.returnValue === "ok");
+            dialog.remove();
+        });
+        dialog.showModal();
+    });
+}
+
 /* --- История --- */
 
 function formatDate(isoString) {
@@ -499,7 +535,12 @@ function renderHistoryItem(entry) {
 }
 
 async function deleteHistoryItem(id, itemEl) {
-    const confirmed = window.confirm("Удалить эту запись истории? Это необратимо.");
+    const confirmed = await showDialog({
+        title: "Удалить эту запись истории?",
+        message: "Это действие необратимо.",
+        confirmText: "Удалить",
+        cancelText: "Отмена",
+    });
     if (!confirmed) return;
 
     try {
@@ -516,7 +557,7 @@ async function deleteHistoryItem(id, itemEl) {
         }
 
     } catch (err) {
-        window.alert("Не удалось удалить запись. Попробуйте ещё раз.");
+        showDialog({ title: "Не удалось удалить запись", message: "Попробуйте ещё раз." });
     }
 }
 
@@ -654,7 +695,12 @@ async function createNote() {
 }
 
 async function deleteNote(id, itemEl) {
-    const confirmed = window.confirm("Удалить эту заметку? Это необратимо.");
+    const confirmed = await showDialog({
+        title: "Удалить эту заметку?",
+        message: "Это действие необратимо.",
+        confirmText: "Удалить",
+        cancelText: "Отмена",
+    });
     if (!confirmed) return;
 
     try {
@@ -671,7 +717,7 @@ async function deleteNote(id, itemEl) {
         }
 
     } catch (err) {
-        window.alert("Не удалось удалить заметку. Попробуйте ещё раз.");
+        showDialog({ title: "Не удалось удалить заметку", message: "Попробуйте ещё раз." });
     }
 }
 

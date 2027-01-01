@@ -535,12 +535,11 @@ footer {
     }
 }
 
-/* Фикс полей дат для мобильной версии */
+/* Поля даты в Safari на iPhone */
 input[type="date"] {
     -webkit-appearance: none;
     appearance: none;
     display: block;
-    width: 100%;
     min-width: 0;
     max-width: 100%;
     min-height: 52px;
@@ -549,4 +548,51 @@ input[type="date"] {
 input[type="date"]::-webkit-date-and-time-value {
     text-align: left;
     margin: 0;
+}
+
+/* Окно подтверждения */
+.app-dialog {
+    margin: auto;
+    width: min(400px, calc(100% - 32px));
+    padding: 24px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    box-shadow: 0 0 38px 4px rgba(124, 108, 246, .45);
+}
+
+.app-dialog::backdrop {
+    background: rgba(5, 6, 12, .7);
+    backdrop-filter: blur(4px);
+}
+
+.app-dialog h2 {
+    font-family: var(--font-display);
+    font-size: 1.35em;
+    margin-bottom: 8px;
+}
+
+.app-dialog p {
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+}
+
+.app-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.app-dialog-actions button {
+    width: auto;
+    padding: 11px 20px;
+    font-size: 15px;
+    border-radius: 12px;
+}
+
+.app-dialog-actions .app-dialog-ok {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border: 0;
 }
