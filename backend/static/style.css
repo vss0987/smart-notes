@@ -620,3 +620,21 @@ input[type="date"]::-webkit-date-and-time-value {
 .history-item-top {
     align-items: center;
 }
+
+/* «Суммировать» в том же стиле, что и «Удалить» */
+.note-summarize-btn {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-soft);
+    transition: border-color .2s, color .2s, box-shadow .2s, background .2s;
+}
+
+.note-summarize-btn:hover,
+.note-summarize-btn:focus-visible {
+    border-color: var(--line-strong);
+    background: rgba(124, 108, 246, .12);
+    color: var(--ink);
+    box-shadow: 0 0 16px rgba(124, 108, 246, .45);
+}
