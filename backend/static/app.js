@@ -285,7 +285,13 @@ function updateCharCount() {
     }
 }
 
-textEl.addEventListener("input", updateCharCount);
+// Ctrl+Enter (на Mac также Cmd+Enter) = «Пересказать»
+textEl.addEventListener("keydown", event => {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.repeat) {
+        event.preventDefault();
+        if (!summarizeBtn.disabled) summarizeBtn.click();
+    }
+});
 
 logoutBtn.addEventListener("click", logout);
 notesBtn.addEventListener("click", () => showView("notes"));
