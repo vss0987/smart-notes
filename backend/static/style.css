@@ -596,3 +596,27 @@ input[type="date"]::-webkit-date-and-time-value {
     color: #fff;
     border: 0;
 }
+
+/* Кнопка «Удалить» */
+.history-delete-btn {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    transition: border-color .2s, color .2s, box-shadow .2s, background .2s;
+}
+
+.history-delete-btn:hover,
+.history-delete-btn:focus-visible {
+    border-color: var(--line-strong);
+    background: rgba(124, 108, 246, .12);
+    color: var(--ink);
+    box-shadow: 0 0 16px rgba(124, 108, 246, .45);
+}
+
+.history-item-top {
+    align-items: center;
+}
