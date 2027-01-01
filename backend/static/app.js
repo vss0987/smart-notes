@@ -292,6 +292,15 @@ textEl.addEventListener("keydown", event => {
         if (!summarizeBtn.disabled) summarizeBtn.click();
     }
 });
+// Ctrl+Enter (на Mac также Cmd+Enter) = «Сохранить заметку»
+[noteTitleEl, noteContentEl].forEach(field => {
+    field.addEventListener("keydown", event => {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.repeat) {
+            event.preventDefault();
+            if (!createNoteBtn.disabled) createNoteBtn.click();
+        }
+    });
+});
 
 logoutBtn.addEventListener("click", logout);
 notesBtn.addEventListener("click", () => showView("notes"));
