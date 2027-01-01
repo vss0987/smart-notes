@@ -291,7 +291,9 @@ logoutBtn.addEventListener("click", logout);
 notesBtn.addEventListener("click", () => showView("notes"));
 historyBtn.addEventListener("click", () => showView("history"));
 document.getElementById("homeLink").addEventListener("click", () => {
-    if (getAccessToken()) showView("workspace");
+    if (!getAccessToken()) return;
+    if (stage.classList.contains("is-done")) resetStage();
+    showView("workspace");
 });
 historyFilterApplyBtn.addEventListener("click", loadHistory);
 historyFilterResetBtn.addEventListener("click", () => {
