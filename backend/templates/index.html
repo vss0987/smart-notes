@@ -162,6 +162,42 @@
                 filter: blur(0);
             }
         }
+
+        /* ===== Адаптация под экраны ===== */
+        /* ПК и ноутбуки: высота окна подстраивается под высоту экрана */
+        #stage {
+            height: clamp(260px, calc(100vh - 420px), 560px);
+            height: clamp(260px, calc(100svh - 420px), 560px);
+        }
+
+        /* Планшеты */
+        @media (max-width: 1024px) {
+            body { padding-top: 40px; padding-bottom: 40px; }
+        }
+
+        /* Телефоны: компактная шапка */
+        @media (max-width: 600px) {
+            body { padding: 16px 12px calc(16px + env(safe-area-inset-bottom)); }
+            header { margin-bottom: 16px; }
+            header .eyebrow, header .subtitle { display: none; }
+            header h1 { margin-bottom: 0; }
+            .header-row { gap: 12px; }
+            .panel { padding: 16px; }
+            #stage {
+                height: clamp(200px, calc(100vh - 300px), 640px);
+                height: clamp(200px, calc(100svh - 300px), 640px);
+            }
+            /* при шрифте меньше 16px iPhone увеличивает страницу при вводе */
+            #stage #text, input, textarea.note-textarea { font-size: 16px !important; }
+        }
+
+        /* Телефон, повёрнутый горизонтально */
+        @media (orientation: landscape) and (max-height: 500px) {
+            body { padding-top: 12px; }
+            header { margin-bottom: 12px; }
+            header .eyebrow, header .subtitle { display: none; }
+            #stage { height: 160px; }
+        }
     </style>
 </head>
 <body>
